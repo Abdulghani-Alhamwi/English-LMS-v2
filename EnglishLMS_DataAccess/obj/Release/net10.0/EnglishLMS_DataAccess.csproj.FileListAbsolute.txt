@@ -1,0 +1,12 @@
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\bin\Release\net10.0\EnglishLMS_DataAccess.deps.json
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\bin\Release\net10.0\EnglishLMS_DataAccess.dll
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\bin\Release\net10.0\EnglishLMS_DataAccess.pdb
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.csproj.AssemblyReference.cache
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.AssemblyInfoInputs.cache
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.AssemblyInfo.cs
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.csproj.CoreCompileInputs.cache
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.dll
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\refint\EnglishLMS_DataAccess.dll
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.pdb
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\ref\EnglishLMS_DataAccess.dll

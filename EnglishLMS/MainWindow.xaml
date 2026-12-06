@@ -1,0 +1,53 @@
+﻿<Window x:Name="winMainScreen" x:Class="EnglishLMS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EnglishLMS"
+        mc:Ignorable="d" Height="1015" Width="800" Loaded="winMainScreen_Loaded" WindowState="Maximized" FontFamily="Tahoma" FontSize="18" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ContentRendered="winMainScreen_ContentRendered">
+    <Window.Background>
+        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="Black"/>
+            <GradientStop Color="#FF360A48" Offset="0.3"/>
+            <GradientStop Color="#FF402D63" Offset="0.005"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Grid Margin="0,0,0,1">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="67*"/>
+            <ColumnDefinition Width="152*"/>
+            <ColumnDefinition Width="26*"/>
+            <ColumnDefinition Width="44*"/>
+            <ColumnDefinition Width="44*"/>
+            <ColumnDefinition Width="467*"/>
+        </Grid.ColumnDefinitions>
+        <DataGrid x:Name="dgEnglishWordsAndTranslations" Height="388" d:ItemsSource="{d:SampleData ItemCount=5}" FontFamily="Tahoma" FontSize="36" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="6" Background="#FF1E1E1E" Foreground="#FFFBFBFB" HorizontalGridLinesBrush="#FFFBFBFB" VerticalGridLinesBrush="#FFFBFBFB" RowBackground="#FF0F0F0F" Margin="0,394,0,0" CellEditEnding="dgEnglishWordsAndTranslations_CellEditEnding" 
+                  PreviewMouseWheel="dgEnglishWordsAndTranslations_PreviewMouseWheel" CanUserDeleteRows="False" PreviewKeyDown="dgEnglishWordsAndTranslations_PreviewKeyDown" CanUserSortColumns="False" CanUserReorderColumns="False" LoadingRow="dgEnglishWordsAndTranslations_LoadingRow">
+            <DataGrid.ContextMenu>
+                <ContextMenu FontFamily="Tahoma" FontSize="26">
+                    <MenuItem Header="Add New" Click="tsmiAddNew_Click"/>
+                    <MenuItem Header="Mark As Studied" Click="tsmiMarkAsStudied_Click"/>
+                    <MenuItem Header="Delay To Study Later" Click="tsmiDelayToStudyLater_Click"/>
+<MenuItem Header="Change Speaker Voice">
+    <MenuItem x:Name="miZiraVoice"
+              Header="Microsoft Zira Desktop"
+              IsCheckable="True"
+              IsChecked="True"
+              Click="miZiraSpeakerVoice_Click" />
+    <MenuItem x:Name="miDavidVoice"
+              Header="Microsoft David Desktop"
+              IsCheckable="True"
+              Click="miDavidSpeakerVoice_Click" />
+</MenuItem>
+                    <MenuItem Header="Delete Word" Click="tsmiDeleteWord_Click"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <EventSetter Event="MouseEnter"
+                     Handler="dgEnglishWordsAndTranslations_MouseEnter"/>
+                </Style>
+            </DataGrid.CellStyle>
+        </DataGrid>
+    </Grid>
+</Window>

@@ -1,0 +1,330 @@
+﻿using EnglishLMS_Business;
+using Lib;
+using System.Data;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Media;
+
+namespace EnglishLMS
+{
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+            this.WindowState = WindowState.Minimized;
+        }
+
+        private void _SetDataGridStyle()
+        {
+            Style headerStyle = new Style(typeof(DataGridColumnHeader));
+
+            headerStyle.Setters.Add(new Setter(DataGridColumnHeader.BackgroundProperty, new SolidColorBrush(Color.FromRgb(30, 30, 30))));
+            headerStyle.Setters.Add(new Setter(DataGridColumnHeader.ForegroundProperty, new SolidColorBrush(Color.FromRgb(245, 245, 245))));
+            headerStyle.Setters.Add(new Setter(DataGridColumnHeader.FontWeightProperty, FontWeights.Bold));
+            headerStyle.Setters.Add(new Setter(DataGridColumnHeader.PaddingProperty, new Thickness(20, 10, 20, 10)));
+
+            dgEnglishWordsAndTranslations.ColumnHeaderStyle = headerStyle;
+        }
+
+        private void _SetDataGridColumnsLayout()
+        {
+            if (dgEnglishWordsAndTranslations.Items.Count == 0)
+                return;
+
+            dgEnglishWordsAndTranslations.Columns[0].Header = "E.ID";
+            dgEnglishWordsAndTranslations.Columns[1].Header = "A.ID";
+            dgEnglishWordsAndTranslations.Columns[2].Header = "English Word";
+            dgEnglishWordsAndTranslations.Columns[3].Header = "Translation 1";
+            dgEnglishWordsAndTranslations.Columns[4].Header = "Translation 2";
+            dgEnglishWordsAndTranslations.Columns[5].Header = "Translation 3";
+            dgEnglishWordsAndTranslations.Columns[6].Header = "Translation 4";
+
+            dgEnglishWordsAndTranslations.Columns[0].Width = 130;
+            dgEnglishWordsAndTranslations.Columns[1].Width = 130;
+            dgEnglishWordsAndTranslations.Columns[2].Width = 500;
+            dgEnglishWordsAndTranslations.Columns[3].Width = 500;
+            dgEnglishWordsAndTranslations.Columns[4].Width = 500;
+            dgEnglishWordsAndTranslations.Columns[5].Width = 500;
+            dgEnglishWordsAndTranslations.Columns[6].Width = 500;
+        }
+
+        private void winMainScreen_Loaded(object? sender, RoutedEventArgs? e)
+        {
+            string DatabaseDirectoryName = @$"{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}\ELMS";
+            if (!Directory.Exists(DatabaseDirectoryName))
+            {
+                Directory.CreateDirectory(DatabaseDirectoryName);
+            }
+
+            string DatabaseCurrentPath = AppDomain.CurrentDomain.BaseDirectory + "\\EnglishLMS.db";
+
+            if (!File.Exists(DatabaseDirectoryName + "\\EnglishLMS.db"))
+                File.Copy(DatabaseCurrentPath, DatabaseDirectoryName + "\\EnglishLMS.db", true);
+
+            dgEnglishWordsAndTranslations.ItemsSource = clsEnglishWord.GetEnglishWordsWithTranslations(clsGlobalSettings.WantedNumberOfDatabaseRecords)?.DefaultView;
+
+            _SetDataGridStyle();
+            _SetDataGridColumnsLayout();
+            clsSpeechManagement.ChangeSpellVoiceUsingLegacyProvider(clsSpeechManagement.enLagacySpeakersNames.MicrosoftZiraDesktop);
+        }
+
+        private void AddNewWordToDG(object sender,AddedWordEventArgs e)
+        {
+            DataView DataSource = (DataView)dgEnglishWordsAndTranslations.ItemsSource;
+            object[] NewValues = new object[] {e.EnglishWordID,e.ArabicTranslationRecordID, e.EnglishWord, e.ArabicTranslation1, e.ArabicTranslation2, e.ArabicTranslation3, e.ArabicTranslation4 };
+            DataSource?.Table?.Rows.Add(NewValues);
+            DataSource?.Table?.AcceptChanges();
+            DataSource?.Table?.DefaultView.Sort = $"EnglishWordID DESC";
+
+            winMainScreen_Loaded(null, null);
+        }
+
+        private void tsmiAddNew_Click(object sender, RoutedEventArgs e)
+        {
+            winAddUpdateWordsAndTranslations window = new winAddUpdateWordsAndTranslations();
+            window.OnAddedWord += AddNewWordToDG;
+
+            window.ShowDialog();
+        }
+
+        private void tsmiMarkAsStudied_Click(object sender, RoutedEventArgs e)
+        {
+            int EnglishWordID;
+
+            short SelectedRows = Convert.ToInt16(dgEnglishWordsAndTranslations.SelectedItems.Count);
+            for (short i = 0; i < SelectedRows; i++)
+            {
+                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[dgEnglishWordsAndTranslations.SelectedItems.Count - 1]).Row["EnglishWordID"]);
+
+                if (clsEnglishWord.MarkWordAsStudied(EnglishWordID))
+                {
+                    DataRowView SelectedRowView = ((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[dgEnglishWordsAndTranslations.SelectedItems.Count - 1]);
+                    DataGridRow SelectedRow = dgEnglishWordsAndTranslations.ItemContainerGenerator.ContainerFromItem(SelectedRowView) as DataGridRow;
+
+                    SelectedRow.Background = Brushes.ForestGreen;
+                    SelectedRow.IsSelected = false;
+                }
+
+                else
+                    MessageBox.Show("Failed To Mark Word As Studied", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void tsmiDelayToStudyLater_Click(object sender, RoutedEventArgs e)
+        {
+            int EnglishWordID;
+            short SelectedRows = Convert.ToInt16(dgEnglishWordsAndTranslations.SelectedItems.Count);
+            for (short i = 0; i < SelectedRows; i++)
+            {
+                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[dgEnglishWordsAndTranslations.SelectedItems.Count - 1]).Row["EnglishWordID"]);
+
+                if (clsEnglishWord.DelayWordToStudyLater(EnglishWordID))
+                {
+                    DataRowView SelectedRowView = ((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[dgEnglishWordsAndTranslations.SelectedItems.Count - 1]);
+                    DataGridRow SelectedRow = dgEnglishWordsAndTranslations.ItemContainerGenerator.ContainerFromItem(SelectedRowView) as DataGridRow;
+
+                    SelectedRow.Background = Brushes.DarkRed;
+                    SelectedRow.IsSelected = false;
+                }
+
+                else
+                    MessageBox.Show("Failed To Delay Word To Study Later!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void miDavidSpeakerVoice_Click(object sender, RoutedEventArgs e)
+        {
+            if (!miZiraVoice.IsChecked)
+                return;
+
+            miZiraVoice.IsChecked = false;
+            clsSpeechManagement.ChangeSpellVoiceUsingLegacyProvider(clsSpeechManagement.enLagacySpeakersNames.MicrosoftDavidDesktop);
+        }
+
+        private void miZiraSpeakerVoice_Click(object sender, RoutedEventArgs e)
+        {
+            if (!miDavidVoice.IsChecked)
+                return;
+
+            miDavidVoice.IsChecked = false;
+            clsSpeechManagement.ChangeSpellVoiceUsingLegacyProvider(clsSpeechManagement.enLagacySpeakersNames.MicrosoftZiraDesktop);
+        }
+
+        private void tsmiDeleteWord_Click(object sender, RoutedEventArgs? e)
+        {
+            if (dgEnglishWordsAndTranslations.Items.Count == 0)
+                return;
+
+            if (dgEnglishWordsAndTranslations.SelectedItems.Count > 1)
+            {
+                MessageBox.Show("You can delete only one record!", "Information", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (MessageBox.Show("Are you sure you want to delete?", "Question", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.No)
+                return;
+
+            int EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[0]).Row["EnglishWordID"]);
+            int ArabicTranslationID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[0]).Row["ArabicTranslationRecordID"]);
+
+            if (clsArabicTranslations.DeleteTranslations(ArabicTranslationID))
+            {
+                if (clsEnglishWord.DeleteWord(EnglishWordID))
+                {
+                    MessageBox.Show("Deleted Successfully", "Succeeded",MessageBoxButton.OK,MessageBoxImage.Information);
+                    winMainScreen_Loaded(null, null);
+                }
+            }
+        }
+
+        private void winMainScreen_ContentRendered(object sender, EventArgs e)
+        {
+            this.WindowState = WindowState.Maximized;
+        }
+
+        private void dgEnglishWordsAndTranslations_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+        {
+            if (e.EditAction != DataGridEditAction.Commit)
+                return;
+
+            if (e.Column.DisplayIndex == 0 || e.Column.DisplayIndex == 1)
+            {
+                MessageBox.Show("You Cannot Modify Word ID Or Translation Record ID !", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                dgEnglishWordsAndTranslations.CancelEdit();
+                return;
+            }
+
+            string NewValue = ((TextBox)e.EditingElement).Text;
+
+            int EnglishWordID = Convert.ToInt32(((DataRowView)e.Row.Item)["EnglishWordID"]);
+            int ArabicTranslationID = Convert.ToInt32(((DataRowView)e.Row.Item)["ArabicTranslationRecordID"]);
+
+            string EnglishWord;
+            string ArabicTranslation1;
+            string? ArabicTranslation2;
+            string? ArabicTranslation3;
+            string? ArabicTranslation4;
+
+
+            if (e.Column.DisplayIndex == 2)
+                EnglishWord = NewValue;
+            else
+                EnglishWord = ((DataRowView)e.Row.Item)["EnglishWord"].ToString();
+
+            if (e.Column.DisplayIndex == 3)
+                ArabicTranslation1 = NewValue;
+            else
+                ArabicTranslation1 = ((DataRowView)e.Row.Item)["Translation1"].ToString();
+
+            if (e.Column.DisplayIndex == 4)
+                ArabicTranslation2 = NewValue;
+            else
+
+            ArabicTranslation2 = ((DataRowView)e.Row.Item)["Translation2"]?.ToString();
+
+            if (e.Column.DisplayIndex == 5)
+                ArabicTranslation3 = NewValue;
+            else
+
+                ArabicTranslation3 = ((DataRowView)e.Row.Item)["Translation3"]?.ToString();
+
+            if (e.Column.DisplayIndex == 6)
+                ArabicTranslation4 = NewValue;
+            else
+                ArabicTranslation4 = ((DataRowView)e.Row.Item)["Translation4"]?.ToString();
+
+
+
+            if (clsArabicTranslations.EditTranslations(ArabicTranslationID, ArabicTranslation1, ArabicTranslation2, ArabicTranslation3, ArabicTranslation4))
+            {
+                if (!clsEnglishWord.EditWord(EnglishWordID, EnglishWord, false, false))
+                {
+                    MessageBox.Show("Failed To Edit English Word", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Failed To Edit Translations", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void dgEnglishWordsAndTranslations_MouseEnter(object sender, MouseEventArgs e)
+        {
+            DataGridCell Cell = (DataGridCell)sender;
+
+            if (Cell.Column.DisplayIndex != 2)
+                return;
+
+            object Row = Cell.DataContext;
+            TextBlock CellText = (TextBlock)dgEnglishWordsAndTranslations.Columns[2].GetCellContent(Row);
+
+            string FirstColumnValue = CellText?.Text;
+
+            clsSpeechManagement.SpeakWordUsingLegacyProvider(FirstColumnValue);
+        }
+
+        private void dgEnglishWordsAndTranslations_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+        {
+            if (e.Delta > 0)// Scrolling Up
+            {
+                return;
+            }
+
+            object LastItem = dgEnglishWordsAndTranslations.Items[dgEnglishWordsAndTranslations.Items.Count - 2];
+
+            TextBlock cellContent = dgEnglishWordsAndTranslations.Columns[0].GetCellContent(LastItem) as TextBlock;
+            if (cellContent != null)
+            {
+                int LastBroughtEnglishWordID = Convert.ToInt32(cellContent.Text);
+                DataTable? DataTable = clsEnglishWord.GetEnglishWordsWithTranslations(clsGlobalSettings.WantedNumberOfDatabaseRecords, LastBroughtEnglishWordID);
+
+                if (DataTable != null)
+                {
+                    object[] NewRow;
+                    foreach (DataRow row in DataTable.Rows)
+                    {
+                        NewRow = new object[] { row[0], row[1], row[2], row[3], row[4], row[5], row[6] };
+                        DataView DataSource = (DataView)dgEnglishWordsAndTranslations.ItemsSource;
+                        DataSource.AllowNew = true;
+                        DataSource.Table.Rows.Add(NewRow);
+                    }
+                }
+            }
+        }
+
+        private void dgEnglishWordsAndTranslations_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if(e.Key == Key.Delete)
+            tsmiDeleteWord_Click(sender, null);
+        }
+
+        /// <summary>
+        /// // This event is fired when the row is about tio be visible in the UI
+        /// </summary>
+        private void dgEnglishWordsAndTranslations_LoadingRow(object sender, DataGridRowEventArgs e)
+        {
+            if (e.Row.Item.GetType() != typeof(DataRowView))
+                return;
+
+            DataRowView Item = (DataRowView)e.Row.Item;
+
+            int EnglishWordID = Convert.ToInt32(Item["EnglishWordID"]);
+
+            if (clsEnglishWord.IsMarkedWordAsStudied(EnglishWordID))
+            {
+                e.Row.Background = Brushes.ForestGreen;
+            }
+
+            else if (clsEnglishWord.IsDelayedWordToBeStudied(EnglishWordID))
+            {
+                e.Row.Background = Brushes.DarkRed;
+            }
+
+            else
+                e.Row.Background = dgEnglishWordsAndTranslations.Background;
+        }
+    }
+}

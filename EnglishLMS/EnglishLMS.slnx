@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="../EnglishLMS_Business/EnglishLMS_Business.csproj" Id="ab93580c-0f62-4ef7-a389-a74f7d7b40e6">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="../EnglishLMS_DataAccess/EnglishLMS_DataAccess.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="EnglishLMS.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+</Solution>
