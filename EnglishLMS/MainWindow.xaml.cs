@@ -98,6 +98,12 @@ namespace EnglishLMS
             short SelectedRows = Convert.ToInt16(dgEnglishWordsAndTranslations.SelectedItems.Count);
             for (short i = 0; i < SelectedRows; i++)
             {
+                if (dgEnglishWordsAndTranslations.SelectedItems[i].GetType() != typeof(DataRowView))
+                {
+                    dgEnglishWordsAndTranslations.UnselectAll();
+                    return;
+                }
+
                 EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["EnglishWordID"]);
 
                 if (clsEnglishWord.MarkWordAsStudied(EnglishWordID))
@@ -121,7 +127,13 @@ namespace EnglishLMS
             short SelectedRows = Convert.ToInt16(dgEnglishWordsAndTranslations.SelectedItems.Count);
             for (short i = 0; i < SelectedRows; i++)
             {
-                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["EnglishWordID"]);
+                if (dgEnglishWordsAndTranslations.SelectedItems[i].GetType() != typeof(DataRowView))
+                {
+                    dgEnglishWordsAndTranslations.UnselectAll();
+                    return;
+                }
+
+            EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["EnglishWordID"]);
 
                 if (clsEnglishWord.DelayWordToStudyLater(EnglishWordID))
                 {
