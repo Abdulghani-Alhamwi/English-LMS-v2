@@ -98,41 +98,44 @@ namespace EnglishLMS
             short SelectedRows = Convert.ToInt16(dgEnglishWordsAndTranslations.SelectedItems.Count);
             for (short i = 0; i < SelectedRows; i++)
             {
-                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[dgEnglishWordsAndTranslations.SelectedItems.Count - 1]).Row["EnglishWordID"]);
+                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["EnglishWordID"]);
 
                 if (clsEnglishWord.MarkWordAsStudied(EnglishWordID))
                 {
-                    DataRowView SelectedRowView = ((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[dgEnglishWordsAndTranslations.SelectedItems.Count - 1]);
-                    DataGridRow SelectedRow = dgEnglishWordsAndTranslations.ItemContainerGenerator.ContainerFromItem(SelectedRowView) as DataGridRow;
+                    DataRowView SelectedRowView = ((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]);
+                    DataGridRow? SelectedRow = dgEnglishWordsAndTranslations.ItemContainerGenerator.ContainerFromItem(SelectedRowView) as DataGridRow;
 
-                    SelectedRow.Background = Brushes.ForestGreen;
-                    SelectedRow.IsSelected = false;
+                    SelectedRow?.Background = Brushes.ForestGreen;
                 }
 
                 else
                     MessageBox.Show("Failed To Mark Word As Studied", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+
+            dgEnglishWordsAndTranslations.UnselectAll();
         }
+
         private void tsmiDelayToStudyLater_Click(object sender, RoutedEventArgs e)
         {
             int EnglishWordID;
             short SelectedRows = Convert.ToInt16(dgEnglishWordsAndTranslations.SelectedItems.Count);
             for (short i = 0; i < SelectedRows; i++)
             {
-                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[dgEnglishWordsAndTranslations.SelectedItems.Count - 1]).Row["EnglishWordID"]);
+                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["EnglishWordID"]);
 
                 if (clsEnglishWord.DelayWordToStudyLater(EnglishWordID))
                 {
-                    DataRowView SelectedRowView = ((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[dgEnglishWordsAndTranslations.SelectedItems.Count - 1]);
-                    DataGridRow SelectedRow = dgEnglishWordsAndTranslations.ItemContainerGenerator.ContainerFromItem(SelectedRowView) as DataGridRow;
+                    DataRowView SelectedRowView = ((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]);
+                    DataGridRow? SelectedRow = dgEnglishWordsAndTranslations.ItemContainerGenerator.ContainerFromItem(SelectedRowView) as DataGridRow;
 
-                    SelectedRow.Background = Brushes.DarkRed;
-                    SelectedRow.IsSelected = false;
+                    SelectedRow?.Background = Brushes.DarkRed;
                 }
 
                 else
                     MessageBox.Show("Failed To Delay Word To Study Later!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+
+            dgEnglishWordsAndTranslations.UnselectAll();
         }
 
         private void miDavidSpeakerVoice_Click(object sender, RoutedEventArgs e)
@@ -271,6 +274,30 @@ namespace EnglishLMS
             if (e.Delta > 0)// Scrolling Up
             {
                 return;
+            }
+
+            for (int i = 0; i < dgEnglishWordsAndTranslations.Items.Count; i++)
+            {
+                if (dgEnglishWordsAndTranslations.Items[dgEnglishWordsAndTranslations.Items.Count - 1].GetType() != typeof(DataRowView))
+                    break;
+
+                DataRowView RowView = ((DataRowView)dgEnglishWordsAndTranslations.Items[dgEnglishWordsAndTranslations.Items.Count - 1]);
+                DataGridRow? Row = dgEnglishWordsAndTranslations.ItemContainerGenerator.ContainerFromItem(RowView) as DataGridRow;
+
+                if (Row == null)
+                    break;
+
+                int EnglishWordID = Convert.ToInt32(RowView["EnglishWordID"]);
+
+                if (clsEnglishWord.IsMarkedWordAsStudied(EnglishWordID))
+                {
+                    Row.Background = Brushes.ForestGreen;
+                }
+
+                else if (clsEnglishWord.IsDelayedWordToBeStudied(EnglishWordID))
+                {
+                    Row.Background = Brushes.DarkRed;
+                }
             }
 
             object LastItem = dgEnglishWordsAndTranslations.Items[dgEnglishWordsAndTranslations.Items.Count - 2];

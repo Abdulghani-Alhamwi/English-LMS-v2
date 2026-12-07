@@ -63,3 +63,4 @@ D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\EnglishLMS.genr
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\ref\EnglishLMS.dll
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\EnglishLMS.db
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\EnglishLMS_Content.g.cs
+D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\EnglishLMS.sourcelink.json

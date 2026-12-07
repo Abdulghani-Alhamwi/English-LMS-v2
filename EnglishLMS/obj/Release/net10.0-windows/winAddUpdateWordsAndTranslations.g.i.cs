@@ -141,7 +141,7 @@ namespace EnglishLMS {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/EnglishLMS;component/winaddupdatewordsandtranslations.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/EnglishLMS;V1.0.0.0;component/winaddupdatewordsandtranslations.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\winAddUpdateWordsAndTranslations.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

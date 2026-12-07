@@ -440,3 +440,4 @@ D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\zh-Hant
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\zh-Hant\WindowsBase.resources.dll
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\EnglishLMS.db
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS_Content.g.cs
+D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS.sourcelink.json
