@@ -12,6 +12,8 @@ namespace EnglishLMS
 {
     public partial class MainWindow : Window
     {
+        private string _DefaultTitleForSearchTextBox = "Search For An English Word";
+
         public MainWindow()
         {
             InitializeComponent();
@@ -266,7 +268,7 @@ namespace EnglishLMS
             }
         }
 
-        private void dgEnglishWordsAndTranslations_MouseEnter(object sender, MouseEventArgs e)
+        private void dgEnglishWordsAndTranslations_CellMouseEnter(object sender, MouseEventArgs e)
         {
             DataGridCell Cell = (DataGridCell)sender;
 
@@ -287,6 +289,10 @@ namespace EnglishLMS
             {
                 return;
             }
+
+            // To not bring other results than the filtered data.
+            if (txtFilter.Text.Trim() != _DefaultTitleForSearchTextBox && txtFilter.Text.Trim() != "")
+                return;
 
             for (int i = 0; i < dgEnglishWordsAndTranslations.Items.Count; i++)
             {
@@ -366,9 +372,10 @@ namespace EnglishLMS
                 e.Row.Background = dgEnglishWordsAndTranslations.Background;
         }
 
+
         private void txtFilter_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (txtFilter.Text == "Search For An English Word")
+            if (txtFilter.Text.Trim() == _DefaultTitleForSearchTextBox)
                 return;
 
             if (txtFilter.Text.Trim() == "")
@@ -399,13 +406,13 @@ namespace EnglishLMS
         {
             if (txtFilter.Text.Trim() == "")
             {
-                txtFilter.Text = "Search For An English Word";
+                txtFilter.Text = _DefaultTitleForSearchTextBox;
             }
         }
 
         private void txtFilter_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            if (txtFilter.Text == "Search For An English Word")
+            if (txtFilter.Text.Trim() == _DefaultTitleForSearchTextBox)
                 txtFilter.Text = "";
         }
     }

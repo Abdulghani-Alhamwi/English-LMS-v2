@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EnglishLMS_DataAccess")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e767e76ee48febb103084fc7ab86ed27f4de7d27")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a7feebfe8d6d22b792253e59811bebe5d0c014a")]
 [assembly: System.Reflection.AssemblyProductAttribute("EnglishLMS_DataAccess")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EnglishLMS_DataAccess")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

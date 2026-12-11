@@ -22,7 +22,7 @@
             <ColumnDefinition Width="467*"/>
         </Grid.ColumnDefinitions>
         <DataGrid x:Name="dgEnglishWordsAndTranslations" TabIndex="0" Height="388" d:ItemsSource="{d:SampleData ItemCount=5}" FontFamily="Tahoma" FontSize="36" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="6" Background="#FF1E1E1E" Foreground="#FFFBFBFB" HorizontalGridLinesBrush="#FFFBFBFB" VerticalGridLinesBrush="#FFFBFBFB" RowBackground="#FF0F0F0F" Margin="0,394,0,0" CellEditEnding="dgEnglishWordsAndTranslations_CellEditEnding" 
-                  PreviewMouseWheel="dgEnglishWordsAndTranslations_PreviewMouseWheel" CanUserDeleteRows="False" CanUserAddRows="False" PreviewKeyDown="dgEnglishWordsAndTranslations_PreviewKeyDown" CanUserSortColumns="False" CanUserReorderColumns="False" LoadingRow="dgEnglishWordsAndTranslations_LoadingRow">
+                  PreviewMouseWheel="dgEnglishWordsAndTranslations_PreviewMouseWheel" CanUserDeleteRows="False" CanUserAddRows="False" PreviewKeyDown="dgEnglishWordsAndTranslations_PreviewKeyDown" CanUserSortColumns="False" CanUserReorderColumns="False" LoadingRow="dgEnglishWordsAndTranslations_LoadingRow" Focusable="True">
             <DataGrid.ContextMenu>
                 <ContextMenu FontFamily="Tahoma" FontSize="26">
                     <MenuItem Header="Add New" Click="tsmiAddNew_Click"/>
@@ -45,7 +45,7 @@
             <DataGrid.CellStyle>
                 <Style TargetType="DataGridCell">
                     <EventSetter Event="MouseEnter"
-                     Handler="dgEnglishWordsAndTranslations_MouseEnter"/>
+                     Handler="dgEnglishWordsAndTranslations_CellMouseEnter"/>
                 </Style>
             </DataGrid.CellStyle>
         </DataGrid>
