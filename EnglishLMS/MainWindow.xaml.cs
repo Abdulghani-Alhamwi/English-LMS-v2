@@ -1,5 +1,5 @@
-﻿using EnglishLMS_Business;
-using Lib;
+﻿using EnglishLMS.Utility;
+using EnglishLMS_Business;
 using System.Data;
 using System.IO;
 using System.Windows;
@@ -85,7 +85,7 @@ namespace EnglishLMS
 
         private void tsmiAddNew_Click(object sender, RoutedEventArgs e)
         {
-            winAddUpdateWordsAndTranslations window = new winAddUpdateWordsAndTranslations();
+            winAddNewWord window = new winAddNewWord();
             window.OnAddedWord += AddNewWordToDG;
 
             window.ShowDialog();
@@ -111,7 +111,7 @@ namespace EnglishLMS
                     DataRowView SelectedRowView = ((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]);
                     DataGridRow? SelectedRow = dgEnglishWordsAndTranslations.ItemContainerGenerator.ContainerFromItem(SelectedRowView) as DataGridRow;
 
-                    SelectedRow?.Background = Brushes.ForestGreen;
+                    SelectedRow?.Background = Brushes.DarkGreen;
                 }
 
                 else
@@ -133,7 +133,7 @@ namespace EnglishLMS
                     return;
                 }
 
-            EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["EnglishWordID"]);
+                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["EnglishWordID"]);
 
                 if (clsEnglishWord.DelayWordToStudyLater(EnglishWordID))
                 {
@@ -303,7 +303,7 @@ namespace EnglishLMS
 
                 if (clsEnglishWord.IsMarkedWordAsStudied(EnglishWordID))
                 {
-                    Row.Background = Brushes.ForestGreen;
+                    Row.Background = Brushes.DarkGreen;
                 }
 
                 else if (clsEnglishWord.IsDelayedWordToBeStudied(EnglishWordID))
@@ -312,7 +312,7 @@ namespace EnglishLMS
                 }
             }
 
-            object LastItem = dgEnglishWordsAndTranslations.Items[dgEnglishWordsAndTranslations.Items.Count - 2];
+            object LastItem = dgEnglishWordsAndTranslations.Items[dgEnglishWordsAndTranslations.Items.Count - 1];
 
             TextBlock cellContent = dgEnglishWordsAndTranslations.Columns[0].GetCellContent(LastItem) as TextBlock;
             if (cellContent != null)
@@ -354,7 +354,7 @@ namespace EnglishLMS
 
             if (clsEnglishWord.IsMarkedWordAsStudied(EnglishWordID))
             {
-                e.Row.Background = Brushes.ForestGreen;
+                e.Row.Background = Brushes.DarkGreen;
             }
 
             else if (clsEnglishWord.IsDelayedWordToBeStudied(EnglishWordID))
@@ -364,6 +364,49 @@ namespace EnglishLMS
 
             else
                 e.Row.Background = dgEnglishWordsAndTranslations.Background;
+        }
+
+        private void txtFilter_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (txtFilter.Text == "Search For An English Word")
+                return;
+
+            if (txtFilter.Text.Trim() == "")
+            {
+                lblWordsNotFound.Visibility = Visibility.Hidden;
+                dgEnglishWordsAndTranslations.ItemsSource = clsEnglishWord.GetEnglishWordsWithTranslations(clsGlobalSettings.WantedNumberOfDatabaseRecords)?.DefaultView;
+            }
+
+            else
+            {
+                dgEnglishWordsAndTranslations.ItemsSource = clsEnglishWord.GetFilteredDataByEnglishWord(txtFilter.Text.Trim())?.DefaultView;
+
+                if (dgEnglishWordsAndTranslations.ItemsSource == null)
+                    lblWordsNotFound.Visibility = Visibility.Visible;
+
+                else
+                    lblWordsNotFound.Visibility = Visibility.Hidden;
+            }
+
+            if (dgEnglishWordsAndTranslations.ItemsSource != null)
+            {
+                _SetDataGridStyle();
+                _SetDataGridColumnsLayout();
+            }
+        }
+
+        private void txtFilter_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (txtFilter.Text.Trim() == "")
+            {
+                txtFilter.Text = "Search For An English Word";
+            }
+        }
+
+        private void txtFilter_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (txtFilter.Text == "Search For An English Word")
+                txtFilter.Text = "";
         }
     }
 }

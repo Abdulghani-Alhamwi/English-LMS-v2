@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EnglishLMS"
-        mc:Ignorable="d" Height="1015" Width="800" Loaded="winMainScreen_Loaded" WindowState="Maximized" FontFamily="Tahoma" FontSize="18" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ContentRendered="winMainScreen_ContentRendered">
+        mc:Ignorable="d" Height="1042" Width="1750" Loaded="winMainScreen_Loaded" WindowState="Maximized" FontFamily="Tahoma" FontSize="18" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ContentRendered="winMainScreen_ContentRendered">
     <Window.Background>
         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
             <GradientStop Color="Black"/>
@@ -21,24 +21,24 @@
             <ColumnDefinition Width="44*"/>
             <ColumnDefinition Width="467*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dgEnglishWordsAndTranslations" Height="388" d:ItemsSource="{d:SampleData ItemCount=5}" FontFamily="Tahoma" FontSize="36" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="6" Background="#FF1E1E1E" Foreground="#FFFBFBFB" HorizontalGridLinesBrush="#FFFBFBFB" VerticalGridLinesBrush="#FFFBFBFB" RowBackground="#FF0F0F0F" Margin="0,394,0,0" CellEditEnding="dgEnglishWordsAndTranslations_CellEditEnding" 
-                  PreviewMouseWheel="dgEnglishWordsAndTranslations_PreviewMouseWheel" CanUserDeleteRows="False" PreviewKeyDown="dgEnglishWordsAndTranslations_PreviewKeyDown" CanUserSortColumns="False" CanUserReorderColumns="False" LoadingRow="dgEnglishWordsAndTranslations_LoadingRow">
+        <DataGrid x:Name="dgEnglishWordsAndTranslations" TabIndex="0" Height="388" d:ItemsSource="{d:SampleData ItemCount=5}" FontFamily="Tahoma" FontSize="36" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="6" Background="#FF1E1E1E" Foreground="#FFFBFBFB" HorizontalGridLinesBrush="#FFFBFBFB" VerticalGridLinesBrush="#FFFBFBFB" RowBackground="#FF0F0F0F" Margin="0,394,0,0" CellEditEnding="dgEnglishWordsAndTranslations_CellEditEnding" 
+                  PreviewMouseWheel="dgEnglishWordsAndTranslations_PreviewMouseWheel" CanUserDeleteRows="False" CanUserAddRows="False" PreviewKeyDown="dgEnglishWordsAndTranslations_PreviewKeyDown" CanUserSortColumns="False" CanUserReorderColumns="False" LoadingRow="dgEnglishWordsAndTranslations_LoadingRow">
             <DataGrid.ContextMenu>
                 <ContextMenu FontFamily="Tahoma" FontSize="26">
                     <MenuItem Header="Add New" Click="tsmiAddNew_Click"/>
                     <MenuItem Header="Mark As Studied" Click="tsmiMarkAsStudied_Click"/>
                     <MenuItem Header="Delay To Study Later" Click="tsmiDelayToStudyLater_Click"/>
-<MenuItem Header="Change Speaker Voice">
-    <MenuItem x:Name="miZiraVoice"
+                    <MenuItem Header="Change Speaker Voice">
+                        <MenuItem x:Name="miZiraVoice"
               Header="Microsoft Zira Desktop"
               IsCheckable="True"
               IsChecked="True"
               Click="miZiraSpeakerVoice_Click" />
-    <MenuItem x:Name="miDavidVoice"
+                        <MenuItem x:Name="miDavidVoice"
               Header="Microsoft David Desktop"
               IsCheckable="True"
               Click="miDavidSpeakerVoice_Click" />
-</MenuItem>
+                    </MenuItem>
                     <MenuItem Header="Delete Word" Click="tsmiDeleteWord_Click"/>
                 </ContextMenu>
             </DataGrid.ContextMenu>
@@ -49,5 +49,7 @@
                 </Style>
             </DataGrid.CellStyle>
         </DataGrid>
+        <TextBox Name="txtFilter" TabIndex="1" Grid.Column="3" Grid.ColumnSpan="3" HorizontalAlignment="Left" Height="62" TextWrapping="Wrap" Text="Search For An English Word" VerticalAlignment="Top" Width="500" Background="#FF1F1F1F" Foreground="#FFEDEDED" FontSize="30" TextAlignment="Center" BorderBrush="#FFFFAF00" MaxLength="99" TextChanged="txtFilter_TextChanged" LostFocus="txtFilter_LostFocus" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="89,897,0,0" PreviewMouseLeftButtonUp="txtFilter_PreviewMouseLeftButtonUp"/>
+        <Label Name="lblWordsNotFound" Visibility="Hidden" Grid.Column="3" Content="No Words Found !" Grid.ColumnSpan="3" HorizontalAlignment="Left" Height="84" VerticalAlignment="Top" Width="632" Margin="23,546,0,0" Foreground="#FFEFEFEF" FontSize="44" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
     </Grid>
 </Window>

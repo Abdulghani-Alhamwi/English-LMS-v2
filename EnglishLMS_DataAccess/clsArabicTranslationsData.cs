@@ -1,5 +1,7 @@
-﻿using Microsoft.Data.Sqlite;
+﻿using clsEnglishLMS_DataAccess;
+using Microsoft.Data.Sqlite;
 using System;
+using System.Data;
 
 namespace EnglishLMS_DataAccess
 {

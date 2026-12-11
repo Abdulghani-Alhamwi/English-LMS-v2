@@ -124,5 +124,10 @@ namespace EnglishLMS_Business
         {
             return clsEnglishWordData.IsDelayedWordToBeStudied(EnglishWordID);
         }
+
+        public static DataTable? GetFilteredDataByEnglishWord(string EnglishWord)
+        {
+            return clsEnglishWordData.GetFilteredDataByEnglishWord(EnglishWord);
+        }
     }
 }

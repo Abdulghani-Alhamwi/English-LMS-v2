@@ -24,12 +24,10 @@ D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\English
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\EnglishLMS_DataAccess.pdb
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS.csproj.AssemblyReference.cache
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\MainWindow.g.cs
-D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\winAddUpdateWordsAndTranslations.g.cs
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\App.g.cs
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS_MarkupCompile.cache
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS_MarkupCompile.lref
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\MainWindow.baml
-D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\winAddUpdateWordsAndTranslations.baml
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS.g.resources
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS.GeneratedMSBuildEditorConfig.editorconfig
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS.AssemblyInfoInputs.cache
@@ -441,3 +439,5 @@ D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\zh-Hant
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\EnglishLMS.db
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS_Content.g.cs
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS.sourcelink.json
+D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\Words\winAddNewWord.g.cs
+D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\Words\winAddNewWord.baml

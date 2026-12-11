@@ -7,7 +7,7 @@
     <Compile Update="MainWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="winAddUpdateWordsAndTranslations.xaml.cs">
+    <Compile Update="Words\winAddNewWord.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>

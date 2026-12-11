@@ -13,3 +13,4 @@ D:\My Projects\EnglishLMS\EnglishLMS_Business\obj\Release\net10.0\EnglishLMS_Bus
 D:\My Projects\EnglishLMS\EnglishLMS_Business\obj\Release\net10.0\refint\EnglishLMS_Business.dll
 D:\My Projects\EnglishLMS\EnglishLMS_Business\obj\Release\net10.0\EnglishLMS_Business.pdb
 D:\My Projects\EnglishLMS\EnglishLMS_Business\obj\Release\net10.0\ref\EnglishLMS_Business.dll
+D:\My Projects\EnglishLMS\EnglishLMS_Business\obj\Release\net10.0\EnglishLMS_Business.sourcelink.json

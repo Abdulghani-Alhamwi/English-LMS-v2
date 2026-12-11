@@ -10,3 +10,4 @@ D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_D
 D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\refint\EnglishLMS_DataAccess.dll
 D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.pdb
 D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\ref\EnglishLMS_DataAccess.dll
+D:\My Projects\EnglishLMS\EnglishLMS_DataAccess\obj\Release\net10.0\EnglishLMS_DataAccess.sourcelink.json

@@ -6,14 +6,14 @@ namespace clsEnglishLMS_DataAccess
 {
     public class clsEnglishWordData
     {
-        public static DataTable? GetEnglishWordsWithTranslations(byte WantedNumberOfRecords,int? LastBroughtWordID = null)
+        public static DataTable? GetEnglishWordsWithTranslations(byte WantedNumberOfRecords, int? LastBroughtWordID = null)
         {
             DataTable? dtEnglishWords = null;
 
             string query;
 
             if (LastBroughtWordID == null)
-            query = $@"SELECT EnglishWords.EnglishWordID, EnglishWordsTranslations.ArabicTranslationRecordID, EnglishWords.EnglishWord, EnglishWordsTranslations.Translation1, EnglishWordsTranslations.Translation2
+                query = $@"SELECT EnglishWords.EnglishWordID, EnglishWordsTranslations.ArabicTranslationRecordID, EnglishWords.EnglishWord, EnglishWordsTranslations.Translation1, EnglishWordsTranslations.Translation2
                        , EnglishWordsTranslations.Translation3, EnglishWordsTranslations.Translation4
                        FROM EnglishWords INNER JOIN EnglishWordsTranslations ON EnglishWords.EnglishWordID = EnglishWordsTranslations.EnglishWordID ORDER BY EnglishWords.EnglishWordID DESC LIMIT {WantedNumberOfRecords}";
 
@@ -22,7 +22,7 @@ namespace clsEnglishLMS_DataAccess
                           , EnglishWordsTranslations.Translation3, EnglishWordsTranslations.Translation4
                           FROM EnglishWords INNER JOIN EnglishWordsTranslations ON EnglishWords.EnglishWordID = EnglishWordsTranslations.EnglishWordID
                           WHERE EnglishWords.EnglishWordID < {LastBroughtWordID} ORDER BY EnglishWords.EnglishWordID DESC LIMIT {WantedNumberOfRecords}";
-            
+
 
             using (SqliteConnection connection = new SqliteConnection(clsDataAccessSettings.connectionString))
             {
@@ -64,7 +64,7 @@ namespace clsEnglishLMS_DataAccess
                     try
                     {
                         connection.Open();
-                        object result = command.ExecuteScalar();
+                        object? result = command.ExecuteScalar();
 
                         if (result != null)
                             return Convert.ToInt32(result);
@@ -76,7 +76,7 @@ namespace clsEnglishLMS_DataAccess
             }
 
             return null;
-    }
+        }
 
         public static bool DeleteWord(int EnglishWordID)
         {
@@ -200,7 +200,7 @@ namespace clsEnglishLMS_DataAccess
                     try
                     {
                         connection.Open();
-                        object result = command.ExecuteScalar();
+                        object? result = command.ExecuteScalar();
 
                         if (result != null)
                             return Convert.ToBoolean(result);
@@ -226,7 +226,7 @@ namespace clsEnglishLMS_DataAccess
                     try
                     {
                         connection.Open();
-                        object result = command.ExecuteScalar();
+                        object? result = command.ExecuteScalar();
 
                         if (result != null)
                             return Convert.ToBoolean(result);
@@ -239,5 +239,43 @@ namespace clsEnglishLMS_DataAccess
             }
         }
 
+        public static DataTable? GetFilteredDataByEnglishWord(string EnglishWord)
+        {
+            if (string.IsNullOrEmpty(EnglishWord?.Trim()))
+                return null;
+
+            string query = @"SELECT EnglishWords.EnglishWordID, EnglishWordsTranslations.ArabicTranslationRecordID, EnglishWords.EnglishWord, EnglishWordsTranslations.Translation1, EnglishWordsTranslations.Translation2
+                           , EnglishWordsTranslations.Translation3, EnglishWordsTranslations.Translation4
+                             FROM EnglishWords INNER JOIN EnglishWordsTranslations ON EnglishWords.EnglishWordID = EnglishWordsTranslations.EnglishWordID
+                             WHERE EnglishWords.EnglishWord LIKE @EnglishWord || '%' ORDER BY EnglishWords.EnglishWordID DESC";
+
+            using (SqliteConnection connection = new SqliteConnection(clsDataAccessSettings.connectionString))
+            {
+                using (SqliteCommand command = new SqliteCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@EnglishWord", EnglishWord);
+
+                    try
+                    {
+                        connection.Open();
+
+                        using (SqliteDataReader reader = command.ExecuteReader())
+                        {
+                            if(reader.HasRows)
+                            {
+                                DataTable dtEnglishWordWithTranslations = new DataTable();
+                                dtEnglishWordWithTranslations.Load(reader);
+
+                                return dtEnglishWordWithTranslations;
+                            }
+                        }
+                    }
+
+                    catch { }
+
+                    return null;
+                }
+            }
+        }
     }
 }
