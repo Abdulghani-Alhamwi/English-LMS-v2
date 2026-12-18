@@ -271,7 +271,6 @@ D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\created
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\hostfxr.dll
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\hostpolicy.dll
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\mscordaccore.dll
-D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\mscordaccore_amd64_amd64_10.0.1526.53008.dll
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\mscordbi.dll
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\mscorrc.dll
 D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\msquic.dll
@@ -441,3 +440,4 @@ D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\English
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\EnglishLMS.sourcelink.json
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\Words\winAddNewWord.g.cs
 D:\My Projects\EnglishLMS\EnglishLMS\obj\Release\net10.0-windows\win-x64\Words\winAddNewWord.baml
+D:\My Projects\EnglishLMS\EnglishLMS\bin\Release\net10.0-windows\win-x64\mscordaccore_amd64_amd64_10.0.1626.57010.dll

@@ -9,6 +9,6 @@
 //------------------------------------------------------------------------------
 
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("englishlms.db")]
-[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("main_logo.ico")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("main%20logo.ico")]
 
 

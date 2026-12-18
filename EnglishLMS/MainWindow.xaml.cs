@@ -13,6 +13,7 @@ namespace EnglishLMS
     public partial class MainWindow : Window
     {
         private string _DefaultTitleForSearchTextBox = "Search For An English Word";
+        private bool _Mute { get; set; }
 
         public MainWindow()
         {
@@ -56,6 +57,13 @@ namespace EnglishLMS
 
         private void winMainScreen_Loaded(object? sender, RoutedEventArgs? e)
         {
+            DpiScale dpi = VisualTreeHelper.GetDpi(this);
+
+            grid.LayoutTransform = new ScaleTransform(
+                1.0 / dpi.DpiScaleX,
+                1.0 / dpi.DpiScaleY
+            );
+
             string DatabaseDirectoryName = @$"{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}\ELMS";
             if (!Directory.Exists(DatabaseDirectoryName))
             {
@@ -270,6 +278,9 @@ namespace EnglishLMS
 
         private void dgEnglishWordsAndTranslations_CellMouseEnter(object sender, MouseEventArgs e)
         {
+            if (_Mute)
+                return;
+
             DataGridCell Cell = (DataGridCell)sender;
 
             if (Cell.Column.DisplayIndex != 2)
@@ -414,6 +425,16 @@ namespace EnglishLMS
         {
             if (txtFilter.Text.Trim() == _DefaultTitleForSearchTextBox)
                 txtFilter.Text = "";
+        }
+        
+        private void chkMute_Checked(object sender, RoutedEventArgs e)
+        {
+            _Mute = true;
+        }
+
+        private void chkMute_Unchecked(object sender, RoutedEventArgs e)
+        {
+            _Mute = false;
         }
     }
 }

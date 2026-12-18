@@ -9,9 +9,9 @@ namespace EnglishLMS.Utility
         public enum enLagacySpeakersNames : byte { MicrosoftZiraDesktop = 0, MicrosoftDavidDesktop = 1}
 
         static SystemSpeech.SpeechSynthesizer _LegacyProviderSpeaker = new SystemSpeech.SpeechSynthesizer();
-        static MicrosoftSpeech.SpeechSynthesizer _ModernProviderSpeaker = null;
-
+        static MicrosoftSpeech.SpeechSynthesizer? _ModernProviderSpeaker = null;
         public static bool isDefaultOutputSet = false;
+
         public static void SpeakWordUsingModernProvider(string Word)
         {
             if (string.IsNullOrEmpty(Word?.Trim()))
