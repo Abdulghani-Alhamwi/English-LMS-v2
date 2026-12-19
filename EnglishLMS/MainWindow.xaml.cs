@@ -55,14 +55,11 @@ namespace EnglishLMS
             dgEnglishWordsAndTranslations.Columns[6].Width = 500;
         }
 
+  
+
         private void winMainScreen_Loaded(object? sender, RoutedEventArgs? e)
         {
-            DpiScale dpi = VisualTreeHelper.GetDpi(this);
-
-            grid.LayoutTransform = new ScaleTransform(
-                1.0 / dpi.DpiScaleX,
-                1.0 / dpi.DpiScaleY
-            );
+            clsUtil.AddResponsivenessToFitAnyDisplayScale(this,grid);
 
             string DatabaseDirectoryName = @$"{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}\ELMS";
             if (!Directory.Exists(DatabaseDirectoryName))
@@ -276,7 +273,7 @@ namespace EnglishLMS
             }
         }
 
-        private void dgEnglishWordsAndTranslations_CellMouseEnter(object sender, MouseEventArgs e)
+        private void dgEnglishWordsAndTranslations_PreviewMouseLeftButtonDown(object sender, MouseEventArgs e)
         {
             if (_Mute)
                 return;

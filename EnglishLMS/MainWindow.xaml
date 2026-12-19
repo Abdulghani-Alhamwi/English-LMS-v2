@@ -44,13 +44,13 @@
             </DataGrid.ContextMenu>
             <DataGrid.CellStyle>
                 <Style TargetType="DataGridCell">
-                    <EventSetter Event="MouseEnter"
-                     Handler="dgEnglishWordsAndTranslations_CellMouseEnter"/>
+                    <EventSetter Event="PreviewMouseLeftButtonDown"
+                     Handler="dgEnglishWordsAndTranslations_PreviewMouseLeftButtonDown"/>
                 </Style>
             </DataGrid.CellStyle>
         </DataGrid>
         <TextBox Name="txtFilter" TabIndex="1" Grid.Column="3" Grid.ColumnSpan="3" HorizontalAlignment="Left" Height="62" TextWrapping="Wrap" Text="Search For An English Word" VerticalAlignment="Top" Width="500" Background="#FF1F1F1F" Foreground="#FFEDEDED" FontSize="30" TextAlignment="Center" BorderBrush="#FFFFAF00" MaxLength="99" TextChanged="txtFilter_TextChanged" LostFocus="txtFilter_LostFocus" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="89,897,0,0" PreviewMouseLeftButtonUp="txtFilter_PreviewMouseLeftButtonUp"/>
         <Label Name="lblWordsNotFound" Visibility="Hidden" Grid.Column="3" Content="No Words Found !" Grid.ColumnSpan="3" HorizontalAlignment="Left" Height="84" VerticalAlignment="Top" Width="632" Margin="23,546,0,0" Foreground="#FFEFEFEF" FontSize="44" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
-        <CheckBox x:Name="chkMute" Content="Mute" HorizontalAlignment="Right" Height="89" Margin="0,296,84,0" VerticalAlignment="Top" Width="153" FontSize="42" Foreground="#FFEDEDED" VerticalContentAlignment="Center" Grid.Column="5" Padding="30,-1,0,0" Checked="chkMute_Checked" Unchecked="chkMute_Unchecked" IsChecked="True"/>
+        <CheckBox x:Name="chkMute" Content="Mute" HorizontalAlignment="Right" Height="89" Margin="0,296,84,0" VerticalAlignment="Top" Width="153" FontSize="42" Foreground="#FFEDEDED" VerticalContentAlignment="Center" Grid.Column="5" Padding="30,-1,0,0" Checked="chkMute_Checked" Unchecked="chkMute_Unchecked" IsChecked="False"/>
     </Grid>
 </Window>
