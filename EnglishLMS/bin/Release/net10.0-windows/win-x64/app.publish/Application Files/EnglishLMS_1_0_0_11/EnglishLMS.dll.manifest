@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <asmv1:assembly xsi:schemaLocation="urn:schemas-microsoft-com:asm.v1 assembly.adaptive.xsd" manifestVersion="1.0" xmlns:asmv1="urn:schemas-microsoft-com:asm.v1" xmlns="urn:schemas-microsoft-com:asm.v2" xmlns:asmv2="urn:schemas-microsoft-com:asm.v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:co.v1="urn:schemas-microsoft-com:clickonce.v1" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xmlns:co.v2="urn:schemas-microsoft-com:clickonce.v2">
-  <asmv1:assemblyIdentity name="EnglishLMS.exe" version="1.0.0.10" publicKeyToken="0000000000000000" language="neutral" processorArchitecture="msil" type="win32" />
+  <asmv1:assemblyIdentity name="EnglishLMS.exe" version="1.0.0.11" publicKeyToken="0000000000000000" language="neutral" processorArchitecture="msil" type="win32" />
   <description asmv2:iconFile="Main Logo.ico" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
@@ -105,7 +105,7 @@
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-      <dsig:DigestValue>hP5nGkvs/iAE9/wukj4kljR1yYvdGwEdId79zDXTPSU=</dsig:DigestValue>
+      <dsig:DigestValue>uCmMTfDNylqwDHp01B503Zlkccx7EdkD4yfQqvRIkx8=</dsig:DigestValue>
     </hash>
   </file>
   <file name="EnglishLMS.exe" size="236544">
@@ -114,7 +114,7 @@
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-      <dsig:DigestValue>5Pq4az+hY3H6eEakjUX6aNwae4i70F1Jitx9F3zCQsc=</dsig:DigestValue>
+      <dsig:DigestValue>Jk9KlQ/jTKmhTnKJ+8FY2wZkb6gzhu5cV2tloXu1LiE=</dsig:DigestValue>
     </hash>
   </file>
   <file name="EnglishLMS.runtimeconfig.json" size="529">
@@ -132,7 +132,7 @@
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-      <dsig:DigestValue>03YdtyVJMYphLWlNLYPFdT90JfbsVbzsdYdOFmU+aJQ=</dsig:DigestValue>
+      <dsig:DigestValue>qxHv9YtPVP+Yc1AM7vPpLFdY8rAtzRIjpQslXqC4nIE=</dsig:DigestValue>
     </hash>
   </file>
   <file name="EnglishLMS_DataAccess.dll" size="15360">
@@ -141,7 +141,7 @@
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-      <dsig:DigestValue>btOHCAkiXr+sKR5ZE2SeXiX7zYTbJjRlJearr6rYO4k=</dsig:DigestValue>
+      <dsig:DigestValue>ZcB1kcjQzAlDHe+DIXYFJiVJEKAuT3nXY8oKX4pdRpg=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Main Logo.ico" size="74436">

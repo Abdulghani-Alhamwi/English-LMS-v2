@@ -44,8 +44,8 @@
             </DataGrid.ContextMenu>
             <DataGrid.CellStyle>
                 <Style TargetType="DataGridCell">
-                    <EventSetter Event="PreviewMouseLeftButtonDown"
-                     Handler="dgEnglishWordsAndTranslations_PreviewMouseLeftButtonDown"/>
+                    <EventSetter Event="PreviewMouseLeftButtonUp"
+                     Handler="dgEnglishWordsAndTranslations_PreviewMouseLeftButtonUp"/>
                 </Style>
             </DataGrid.CellStyle>
         </DataGrid>

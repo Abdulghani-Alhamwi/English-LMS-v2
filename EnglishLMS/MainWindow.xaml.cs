@@ -273,12 +273,15 @@ namespace EnglishLMS
             }
         }
 
-        private void dgEnglishWordsAndTranslations_PreviewMouseLeftButtonDown(object sender, MouseEventArgs e)
+        private void dgEnglishWordsAndTranslations_PreviewMouseLeftButtonUp(object sender, MouseEventArgs e)
         {
             if (_Mute)
                 return;
 
             DataGridCell Cell = (DataGridCell)sender;
+
+            if (Cell.IsEditing)
+                return;
 
             if (Cell.Column.DisplayIndex != 2)
                 return;
