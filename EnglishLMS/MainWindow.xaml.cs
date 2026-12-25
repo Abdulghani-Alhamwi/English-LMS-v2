@@ -230,7 +230,6 @@ namespace EnglishLMS
             string? ArabicTranslation3;
             string? ArabicTranslation4;
 
-
             if (e.Column.DisplayIndex == 2)
                 EnglishWord = NewValue;
             else
@@ -259,13 +258,27 @@ namespace EnglishLMS
                 ArabicTranslation4 = ((DataRowView)e.Row.Item)["Translation4"]?.ToString();
 
 
-
             if (clsArabicTranslations.EditTranslations(ArabicTranslationID, ArabicTranslation1, ArabicTranslation2, ArabicTranslation3, ArabicTranslation4))
             {
-                if (!clsEnglishWord.EditWord(EnglishWordID, EnglishWord, false, false))
+                bool IsEnglishWordEdited = false;
+                if (clsEnglishWord.IsMarkedWordAsStudied(EnglishWordID))
                 {
-                    MessageBox.Show("Failed To Edit English Word", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (clsEnglishWord.EditWord(EnglishWordID, EnglishWord, true, false))
+                        IsEnglishWordEdited = true;
+                 }
+                else if (clsEnglishWord.IsDelayedWordToBeStudied(EnglishWordID))
+                {
+                    if (clsEnglishWord.EditWord(EnglishWordID, EnglishWord, false,true))
+                        IsEnglishWordEdited = true;
                 }
+                else
+                {
+                    if (clsEnglishWord.EditWord(EnglishWordID, EnglishWord, false, false))
+                        IsEnglishWordEdited = true;
+                }
+
+                if(!IsEnglishWordEdited)
+                    MessageBox.Show("Failed To Edit English Word", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else
             {
