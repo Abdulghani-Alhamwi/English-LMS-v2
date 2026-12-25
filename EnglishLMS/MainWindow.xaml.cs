@@ -2,6 +2,7 @@
 using EnglishLMS_Business;
 using System.Data;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -12,7 +13,8 @@ namespace EnglishLMS
 {
     public partial class MainWindow : Window
     {
-        private string _DefaultTitleForSearchTextBox = "Search For An English Word";
+        private string _EnglishWordFilterDefaultText = "Search For An English Word";
+        private string _ArabicWordFilterDefaultText = "Search By An Arabic Translation";
         private bool _Mute { get; set; }
 
         public MainWindow()
@@ -55,7 +57,7 @@ namespace EnglishLMS
             dgEnglishWordsAndTranslations.Columns[6].Width = 500;
         }
 
-  
+        bool _IsChangedDefaultSpeaker;
 
         private void winMainScreen_Loaded(object? sender, RoutedEventArgs? e)
         {
@@ -76,7 +78,20 @@ namespace EnglishLMS
 
             _SetDataGridStyle();
             _SetDataGridColumnsLayout();
+
+            if(!_IsChangedDefaultSpeaker)
             clsSpeechManagement.ChangeSpellVoiceUsingLegacyProvider(clsSpeechManagement.enLagacySpeakersNames.MicrosoftZiraDesktop);
+
+            int? TotalWords = clsEnglishWord.GetTotalWordsCount();
+
+            if (TotalWords == null)
+                return;
+
+            if (TotalWords == 1)
+                lblTotalNumberOfWords.Content = "Total Number Of Words : 1 Word";
+
+            else
+                lblTotalNumberOfWords.Content = "Total Number Of Words : "+TotalWords+ " Words";
         }
 
         private void AddNewWordToDG(object sender,AddedWordEventArgs e)
@@ -87,6 +102,8 @@ namespace EnglishLMS
             DataSource?.Table?.AcceptChanges();
             DataSource?.Table?.DefaultView.Sort = $"EnglishWordID DESC";
 
+            txtFilterByEnglishWord.Text = _EnglishWordFilterDefaultText;
+            txtFilterByArabicWord.Text = _ArabicWordFilterDefaultText;
             winMainScreen_Loaded(null, null);
         }
 
@@ -164,6 +181,7 @@ namespace EnglishLMS
 
             miZiraVoice.IsChecked = false;
             clsSpeechManagement.ChangeSpellVoiceUsingLegacyProvider(clsSpeechManagement.enLagacySpeakersNames.MicrosoftDavidDesktop);
+            _IsChangedDefaultSpeaker = true;
         }
 
         private void miZiraSpeakerVoice_Click(object sender, RoutedEventArgs e)
@@ -315,7 +333,7 @@ namespace EnglishLMS
             }
 
             // To not bring other results than the filtered data.
-            if (txtFilter.Text.Trim() != _DefaultTitleForSearchTextBox && txtFilter.Text.Trim() != "")
+            if ((txtFilterByEnglishWord.Text.Trim() != _EnglishWordFilterDefaultText && txtFilterByEnglishWord.Text.Trim() != "") || (txtFilterByArabicWord.Text.Trim() != _ArabicWordFilterDefaultText && txtFilterByArabicWord.Text.Trim() != ""))
                 return;
 
             for (int i = 0; i < dgEnglishWordsAndTranslations.Items.Count; i++)
@@ -399,10 +417,10 @@ namespace EnglishLMS
 
         private void txtFilter_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (txtFilter.Text.Trim() == _DefaultTitleForSearchTextBox)
+            if (((TextBox)sender).Text.Trim() == _EnglishWordFilterDefaultText || ((TextBox)sender).Text.Trim() == _ArabicWordFilterDefaultText)
                 return;
 
-            if (txtFilter.Text.Trim() == "")
+            if (((TextBox)sender).Text.Trim() == "")
             {
                 lblWordsNotFound.Visibility = Visibility.Hidden;
                 dgEnglishWordsAndTranslations.ItemsSource = clsEnglishWord.GetEnglishWordsWithTranslations(clsGlobalSettings.WantedNumberOfDatabaseRecords)?.DefaultView;
@@ -410,7 +428,11 @@ namespace EnglishLMS
 
             else
             {
-                dgEnglishWordsAndTranslations.ItemsSource = clsEnglishWord.GetFilteredDataByEnglishWord(txtFilter.Text.Trim())?.DefaultView;
+                if (((TextBox)sender).Tag.ToString() == "E")
+                    dgEnglishWordsAndTranslations.ItemsSource = clsEnglishWord.GetFilteredDataByEnglishWord(((TextBox)sender).Text.Trim())?.DefaultView;
+
+                else
+                    dgEnglishWordsAndTranslations.ItemsSource = clsArabicTranslations.GetFilteredDataByArabicWord(((TextBox)sender).Text.Trim())?.DefaultView;
 
                 if (dgEnglishWordsAndTranslations.ItemsSource == null)
                     lblWordsNotFound.Visibility = Visibility.Visible;
@@ -428,16 +450,31 @@ namespace EnglishLMS
 
         private void txtFilter_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (txtFilter.Text.Trim() == "")
+            if (((TextBox)sender).Text.Trim() == "")
             {
-                txtFilter.Text = _DefaultTitleForSearchTextBox;
+                if (((TextBox)sender).Tag.ToString() == "E")
+                    ((TextBox)sender).Text = _EnglishWordFilterDefaultText;
+
+                else
+                    ((TextBox)sender).Text = _ArabicWordFilterDefaultText;
             }
+        }
+
+        private void _SetFilterTextBoxesBasedOnSender(object sender)
+        {
+            if (((TextBox)sender).Text.Trim() == _EnglishWordFilterDefaultText || ((TextBox)sender).Text.Trim() == _ArabicWordFilterDefaultText)
+                ((TextBox)sender).Text = "";
+
+            if (((TextBox)sender).Tag.ToString() == "E")
+                txtFilterByArabicWord.Text = _ArabicWordFilterDefaultText;
+
+            else
+                txtFilterByEnglishWord.Text = _EnglishWordFilterDefaultText;
         }
 
         private void txtFilter_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            if (txtFilter.Text.Trim() == _DefaultTitleForSearchTextBox)
-                txtFilter.Text = "";
+            _SetFilterTextBoxesBasedOnSender(sender);
         }
         
         private void chkMute_Checked(object sender, RoutedEventArgs e)
@@ -448,6 +485,11 @@ namespace EnglishLMS
         private void chkMute_Unchecked(object sender, RoutedEventArgs e)
         {
             _Mute = false;
+        }
+
+        private void txtFilter_GotFocus(object sender, RoutedEventArgs e)
+        {
+            _SetFilterTextBoxesBasedOnSender(sender);
         }
     }
 }

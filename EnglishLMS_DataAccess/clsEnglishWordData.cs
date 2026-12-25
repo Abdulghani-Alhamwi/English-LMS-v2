@@ -277,5 +277,29 @@ namespace clsEnglishLMS_DataAccess
                 }
             }
         }
+
+        public static int? GetTotalWordsCount()
+        {
+            string query = @"SELECT Count(EnglishWordID) FROM EnglishWords";
+
+            using (SqliteConnection connection = new SqliteConnection(clsDataAccessSettings.connectionString))
+            {
+                using (SqliteCommand command = new SqliteCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
+                        object? result = command.ExecuteScalar();
+
+                        if (result != null)
+                            return Convert.ToInt32(result);
+                    }
+
+                    catch { }
+
+                    return null;
+                }
+            }
+        }
     }
 }

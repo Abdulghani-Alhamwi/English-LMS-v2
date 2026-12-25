@@ -129,5 +129,10 @@ namespace EnglishLMS_Business
         {
             return clsEnglishWordData.GetFilteredDataByEnglishWord(EnglishWord);
         }
+
+        public static int? GetTotalWordsCount()
+        {
+            return clsEnglishWordData.GetTotalWordsCount();
+        }
     }
 }

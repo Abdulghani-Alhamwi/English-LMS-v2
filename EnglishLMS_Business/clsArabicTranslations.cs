@@ -1,5 +1,6 @@
 ﻿using EnglishLMS_DataAccess;
 using Microsoft.Data.Sqlite;
+using System.Data;
 
 namespace EnglishLMS_Business
 {
@@ -60,6 +61,11 @@ namespace EnglishLMS_Business
            , string? ArabicTranslation3, string? ArabicTranslation4)
         {
             return clsArabicTranslationsData.EditTranslations(ArabicTranslationRecordID, ArabicTranslation1, ArabicTranslation2, ArabicTranslation3, ArabicTranslation4);
+        }
+
+        public static DataTable? GetFilteredDataByArabicWord(string ArabicWord)
+        {
+            return clsArabicTranslationsData.GetFilteredDataByArabicWord(ArabicWord);
         }
     }
 }
