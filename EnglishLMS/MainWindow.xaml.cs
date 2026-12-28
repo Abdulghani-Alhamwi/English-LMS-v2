@@ -2,7 +2,6 @@
 using EnglishLMS_Business;
 using System.Data;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -76,22 +75,27 @@ namespace EnglishLMS
 
             dgEnglishWordsAndTranslations.ItemsSource = clsEnglishWord.GetEnglishWordsWithTranslations(clsGlobalSettings.WantedNumberOfDatabaseRecords)?.DefaultView;
 
-            _SetDataGridStyle();
-            _SetDataGridColumnsLayout();
-
-            if(!_IsChangedDefaultSpeaker)
-            clsSpeechManagement.ChangeSpellVoiceUsingLegacyProvider(clsSpeechManagement.enLagacySpeakersNames.MicrosoftZiraDesktop);
+            if (dgEnglishWordsAndTranslations.ItemsSource == null)
+            {
+                lblWordsNotFound.Visibility = Visibility.Visible;
+                return;
+            }
+            else
+                lblWordsNotFound.Visibility = Visibility.Hidden;
 
             int? TotalWords = clsEnglishWord.GetTotalWordsCount();
-
-            if (TotalWords == null)
-                return;
 
             if (TotalWords == 1)
                 lblTotalNumberOfWords.Content = "Total Number Of Words : 1 Word";
 
             else
                 lblTotalNumberOfWords.Content = "Total Number Of Words : "+TotalWords+ " Words";
+
+            _SetDataGridStyle();
+            _SetDataGridColumnsLayout();
+
+            if(!_IsChangedDefaultSpeaker)
+            clsSpeechManagement.ChangeSpellVoiceUsingLegacyProvider(clsSpeechManagement.enLagacySpeakersNames.MicrosoftZiraDesktop);
         }
 
         private void AddNewWordToDG(object sender,AddedWordEventArgs e)
@@ -102,8 +106,12 @@ namespace EnglishLMS
             DataSource?.Table?.AcceptChanges();
             DataSource?.Table?.DefaultView.Sort = $"EnglishWordID DESC";
 
-            txtFilterByEnglishWord.Text = _EnglishWordFilterDefaultText;
-            txtFilterByArabicWord.Text = _ArabicWordFilterDefaultText;
+            if(txtFilterByEnglishWord.Text != _EnglishWordFilterDefaultText)
+            txtFilterByEnglishWord.Text = "";
+
+            else if(txtFilterByArabicWord.Text != _ArabicWordFilterDefaultText)
+            txtFilterByArabicWord.Text = "";
+
             winMainScreen_Loaded(null, null);
         }
 
@@ -198,26 +206,49 @@ namespace EnglishLMS
             if (dgEnglishWordsAndTranslations.Items.Count == 0)
                 return;
 
-            if (dgEnglishWordsAndTranslations.SelectedItems.Count > 1)
+            if (dgEnglishWordsAndTranslations.SelectedItems.Count > 3)
             {
-                MessageBox.Show("You can delete only one record!", "Information", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("You can delete only 3 words maximum at the one time!", "Information", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (MessageBox.Show("Are you sure you want to delete?", "Question", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.No)
                 return;
 
-            int EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[0]).Row["EnglishWordID"]);
-            int ArabicTranslationID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[0]).Row["ArabicTranslationRecordID"]);
+            bool IsDeleted = false;
+            int EnglishWordID;
+            int ArabicTranslationsRecordID;
 
-            if (clsArabicTranslations.DeleteTranslations(ArabicTranslationID))
+            for (byte i = 0; i < dgEnglishWordsAndTranslations.SelectedItems.Count; i++)
             {
-                if (clsEnglishWord.DeleteWord(EnglishWordID))
+                EnglishWordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["EnglishWordID"]);
+                ArabicTranslationsRecordID = Convert.ToInt32(((DataRowView)dgEnglishWordsAndTranslations.SelectedItems[i]).Row["ArabicTranslationRecordID"]);
+
+                if (clsArabicTranslations.DeleteTranslations(ArabicTranslationsRecordID))
                 {
-                    MessageBox.Show("Deleted Successfully", "Succeeded",MessageBoxButton.OK,MessageBoxImage.Information);
-                    winMainScreen_Loaded(null, null);
+                    if (clsEnglishWord.DeleteWord(EnglishWordID))
+                    {
+                        IsDeleted = true;
+                    }
+
+                    else
+                    {
+                        IsDeleted = false;
+                        MessageBox.Show($"Failed To Delete English word that has ID :{EnglishWordID} ", "Succeeded", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                }
+                
+                else
+                {
+                    IsDeleted = false;
+                    MessageBox.Show($"Failed To Delete translations with the ID :{ArabicTranslationsRecordID} ", "Succeeded", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
             }
+
+            if (IsDeleted)
+                MessageBox.Show("Deleted Successfully", "Succeeded", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            winMainScreen_Loaded(null, null);
         }
 
         private void winMainScreen_ContentRendered(object sender, EventArgs e)

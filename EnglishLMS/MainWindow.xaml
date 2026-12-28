@@ -51,7 +51,7 @@
         </DataGrid>
         <Label Name="lblWordsNotFound" Visibility="Hidden" Grid.Column="3" Content="No Words Found !" Grid.ColumnSpan="3" HorizontalAlignment="Left" Height="84" VerticalAlignment="Top" Width="632" Margin="23,546,0,0" Foreground="#FFEFEFEF" FontSize="44" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
         <CheckBox x:Name="chkMute" Content="Mute" HorizontalAlignment="Right" Height="89" Margin="0,273,84,0" VerticalAlignment="Top" Width="153" FontSize="42" Foreground="#FFEDEDED" VerticalContentAlignment="Center" Grid.Column="5" Padding="30,-1,0,0" Checked="chkMute_Checked" Unchecked="chkMute_Unchecked" IsChecked="False"/>
-        <Label x:Name="lblTotalNumberOfWords" Content="Total Number Of Words :" Height="78" Margin="15,60,607,0" VerticalAlignment="Top" FontFamily="Tahoma" FontSize="36" Foreground="#FFF7F4F4" VerticalContentAlignment="Center" Grid.Column="2" Grid.ColumnSpan="4" Padding="25,5,25.2,5" HorizontalContentAlignment="Center" HorizontalAlignment="Center">
+        <Label x:Name="lblTotalNumberOfWords" Content="Total Number Of Words :" Height="78" Margin="56,54,0,0" VerticalAlignment="Top" FontFamily="Tahoma" FontSize="36" Foreground="#FFF7F4F4" VerticalContentAlignment="Center" Grid.Column="4" Grid.ColumnSpan="2" Padding="25,5,25.2,5" HorizontalContentAlignment="Center" HorizontalAlignment="Left">
             <Label.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FFC78B33"/>
