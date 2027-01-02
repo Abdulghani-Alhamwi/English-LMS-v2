@@ -522,5 +522,14 @@ namespace EnglishLMS
         {
             _SetFilterTextBoxesBasedOnSender(sender);
         }
+
+        private void btnCopyMyNewWordsToProjectDB_Click(object sender, RoutedEventArgs e)
+        {
+            if (clsEnglishWord.CopyMyNewWordsToTheProjectDataBase())
+                MessageBox.Show("Successfully Done", "Succeeded");
+
+            else
+                MessageBox.Show("Operation Failed", "Failed");
+        }
     }
 }

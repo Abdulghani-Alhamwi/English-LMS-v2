@@ -2,9 +2,9 @@
 
 namespace EnglishLMS_DataAccess
 {
-    internal class clsDataAccessSettings
+    public class clsDataAccessSettings
     {
-        public static readonly string connectionString =
+        public static string connectionString { get; set; } =
             @$"Data Source={Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}\ELMS\EnglishLMS.db";
     }
 }

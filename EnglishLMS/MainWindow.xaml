@@ -61,5 +61,13 @@
         </Label>
         <TextBox x:Name="txtFilterByEnglishWord" Tag="E" TabIndex="1" HorizontalAlignment="Left" Height="62" TextWrapping="Wrap" Text="Search For An English Word" VerticalAlignment="Top" Width="500" Background="#FF1F1F1F" Foreground="#FFEDEDED" FontSize="30" TextAlignment="Center" BorderBrush="#FFFFAF00" MaxLength="99" TextChanged="txtFilter_TextChanged" LostFocus="txtFilter_LostFocus" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="104,847,0,0" PreviewMouseLeftButtonUp="txtFilter_PreviewMouseLeftButtonUp" GotFocus="txtFilter_GotFocus" Grid.Column="4" Grid.ColumnSpan="2"/>
         <TextBox x:Name="txtFilterByArabicWord" Tag="A" TabIndex="1" HorizontalAlignment="Left" Height="62" TextWrapping="Wrap" Text="Search By An Arabic Translation" VerticalAlignment="Top" Width="500" Background="#FF1F1F1F" Foreground="#FFEDEDED" FontSize="30" TextAlignment="Center" BorderBrush="#FFFFAF00" MaxLength="99" TextChanged="txtFilter_TextChanged" LostFocus="txtFilter_LostFocus" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="104,949,0,0" PreviewMouseLeftButtonUp="txtFilter_PreviewMouseLeftButtonUp" GotFocus="txtFilter_GotFocus" Grid.Column="4" Grid.ColumnSpan="2"/>
+        <Button Name ="btnCopyMyNewWordsToProjectDB" Content="Copy My New Words To The Project DB" Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="67" Margin="115,176,0,0" VerticalAlignment="Top" Width="556" Foreground="#FF0A0A0A" FontSize="30" Click="btnCopyMyNewWordsToProjectDB_Click" Grid.Column="4" Visibility="Hidden">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF5A62AD" Offset="1"/>
+                    <GradientStop Color="#FFCAFFFB" Offset="0"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
     </Grid>
 </Window>

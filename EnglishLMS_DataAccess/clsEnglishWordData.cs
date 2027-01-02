@@ -49,6 +49,39 @@ namespace clsEnglishLMS_DataAccess
             return dtEnglishWords;
         }
 
+        public static DataTable? GetAllEnglishWordsWithTranslations()
+        {
+            DataTable? dtEnglishWords = null;
+
+            string query = $@"SELECT EnglishWords.EnglishWordID, EnglishWordsTranslations.ArabicTranslationRecordID, EnglishWords.EnglishWord, EnglishWordsTranslations.Translation1, EnglishWordsTranslations.Translation2
+                       , EnglishWordsTranslations.Translation3, EnglishWordsTranslations.Translation4
+                       FROM EnglishWords INNER JOIN EnglishWordsTranslations ON EnglishWords.EnglishWordID = EnglishWordsTranslations.EnglishWordID ORDER BY EnglishWords.EnglishWordID DESC";
+
+            using (SqliteConnection connection = new SqliteConnection(clsDataAccessSettings.connectionString))
+            {
+                using (SqliteCommand command = new SqliteCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
+                        using (SqliteDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                            {
+                                dtEnglishWords = new DataTable();
+                                dtEnglishWords.Load(reader);
+                            }
+                        }
+                    }
+
+                    catch { }
+
+                }
+            }
+
+            return dtEnglishWords;
+        }
+
         public static int? AddNewWord(string EnglishWord)
         {
 

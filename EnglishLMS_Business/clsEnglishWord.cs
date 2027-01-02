@@ -1,6 +1,8 @@
 ﻿using clsEnglishLMS_DataAccess;
+using EnglishLMS_DataAccess;
 using Microsoft.Data.Sqlite;
 using System.Data;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace EnglishLMS_Business
 {
@@ -47,6 +49,29 @@ namespace EnglishLMS_Business
         public static DataTable? GetEnglishWordsWithTranslations(byte WanterNumberOfRecords, int? LastBroughtWordID = null)
         {
             return clsEnglishWordData.GetEnglishWordsWithTranslations(WanterNumberOfRecords, LastBroughtWordID);
+        }
+
+        public static bool CopyMyNewWordsToTheProjectDataBase()
+        {
+            DataTable? dtAllWordsWithTranslations = clsEnglishWordData.GetAllEnglishWordsWithTranslations();
+
+            if (dtAllWordsWithTranslations == null)
+                return false;
+
+            string MainConnectionString = clsDataAccessSettings.connectionString;
+            string TempConnectionString = @$"Data Source={AppDomain.CurrentDomain.BaseDirectory}\EnglishLMS.db";
+
+            clsDataAccessSettings.connectionString = TempConnectionString;
+
+            foreach(DataRow row in dtAllWordsWithTranslations.Rows)
+            {
+                clsEnglishWord NewWord = new clsEnglishWord(row[0].ToString(), row[1].ToString(), row[2].ToString(), row[3].ToString(), row[4].ToString());
+                NewWord.Save();
+            }
+
+            clsDataAccessSettings.connectionString = MainConnectionString;
+            
+            return true;
         }
 
         private bool _AddNewWord()
